@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sal Crespin · The Council</title>
+<meta name="description" content="How one engineer runs a working council of AI agents from three vendors, with rules, review and receipts.">
+<style>
+:root{
+  --bg:#f6f3ec; --ink:#1c1a17; --mute:#6a645a; --line:#d9d2c3; --card:#fffdf8;
+  --a:#b4541a; --claude:#c2622d; --codex:#1f7a5c; --gem:#3b5bdb; --sal:#1c1a17;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14120f; --ink:#efe9dc; --mute:#a39b8c; --line:#37322a; --card:#1c1915;
+    --a:#f0a060; --claude:#e58a52; --codex:#4fc79c; --gem:#8aa2ff; --sal:#efe9dc; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.6 Georgia,"Iowan Old Style","Times New Roman",serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 28px;border-bottom:1px solid var(--line)}
+.kicker{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.08;margin:.35em 0 .3em;letter-spacing:-.01em;text-wrap:balance}
+.lede{font-size:20px;color:var(--mute);max-width:40em;margin:0}
+h2{font-size:26px;margin:0 0 .5em;letter-spacing:-.005em}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+p{margin:0 0 1em;max-width:42em}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat b{display:block;font:700 30px/1.1 ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.seat{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:16px}
+.seat h3{margin:0 0 2px;font-size:19px}
+.seat .who{font:600 12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--c);letter-spacing:.06em;text-transform:uppercase}
+.seat p{font-size:15.5px;margin:.5em 0 0}
+ol.flow{list-style:none;padding:0;margin:18px 0 0;counter-reset:s}
+ol.flow li{counter-increment:s;position:relative;padding:0 0 18px 54px;max-width:44em}
+ol.flow li:before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;
+  border:1.5px solid var(--a);color:var(--a);display:grid;place-items:center;font:700 15px ui-monospace,Menlo,Consolas,monospace}
+ol.flow li b{display:block}
+ul.rules{padding-left:1.1em;max-width:44em}
+ul.rules li{margin:0 0 .55em}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;
+  font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin-top:10px}
+td,th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cta{display:inline-block;margin:6px 10px 0 0;padding:10px 16px;border:1.5px solid var(--a);border-radius:8px;color:var(--a);text-decoration:none;font:600 15px ui-monospace,Menlo,Consolas,monospace}
+footer{padding:30px 0 60px;color:var(--mute);font-size:14.5px}
+svg text{font-family:ui-monospace,Menlo,Consolas,monospace}
+.draft{background:#7a1f1f;color:#fff;font:600 13px ui-monospace,Menlo,Consolas,monospace;padding:8px 20px;text-align:center}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">Salomon (Sal) Crespin · Miami, FL</div>
+  <h1>I run a council of AI agents from three vendors. This is how it works.</h1>
+  <p class="lede">Claude, Codex and Gemini each hold a seat. They hand work to each other, review each other's pull requests, and stop for my word before anything leaves the building. I'm a chemical engineer who ran plants before I built software, so I built it the way a plant runs: written procedures, a second check, and a receipt for every action.</p>
+</div></header>
+
+<section><div class="wrap">
+  <h2>By the numbers</h2>
+  <p>Counted from the system's own GitHub tracker on November 27, 2026. The repositories are private; I'm glad to walk through them live.</p>
+  <div class="stats">
+    <div class="stat"><b>400+</b><span>pull requests merged since Aug 6, 2026</span></div>
+    <div class="stat"><b>498</b><span>tracked issues: every task has a number and an owner</span></div>
+    <div class="stat"><b>3</b><span>model vendors working in one review loop</span></div>
+    <div class="stat"><b>144</b><span>test files guarding the tooling</span></div>
+  </div>
+  <p class="note">A pull request merges only after a different seat has reviewed it.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The seats</h2>
+  <p>Each agent has a written charter, its own GitHub identity, and a lane. No seat merges its own work.</p>
+
+  <svg viewBox="0 0 820 300" role="img" aria-label="Diagram: Sal gives goals to the front door seat, which routes work to builder seats; all work returns through review and a tracker before Sal approves anything outward." style="width:100%;height:auto;margin:10px 0 4px">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--mute)">
+      <path d="M130 150H228" marker-end="url(#ar)"/>
+      <path d="M400 118L498 62" marker-end="url(#ar)"/>
+      <path d="M400 150H498" marker-end="url(#ar)"/>
+      <path d="M400 182L498 238" marker-end="url(#ar)"/>
+      <path d="M672 62Q760 150 672 238" stroke-dasharray="5 5"/>
+      <path d="M585 268Q360 318 316 196" marker-end="url(#ar)" stroke-dasharray="5 5"/>
+    </g>
+    <g font-size="13">
+      <rect x="20" y="118" width="110" height="64" rx="10" fill="var(--card)" stroke="var(--sal)" stroke-width="2"/>
+      <text x="75" y="146" text-anchor="middle" fill="var(--ink)" font-weight="700">Sal</text>
+      <text x="75" y="165" text-anchor="middle" fill="var(--mute)" font-size="11">goals · final word</text>
+
+      <rect x="230" y="112" width="170" height="76" rx="10" fill="var(--card)" stroke="var(--claude)" stroke-width="2"/>
+      <text x="315" y="140" text-anchor="middle" fill="var(--ink)" font-weight="700">Front door · Claude</text>
+      <text x="315" y="158" text-anchor="middle" fill="var(--mute)" font-size="11">plans, routes, reviews,</text>
+      <text x="315" y="173" text-anchor="middle" fill="var(--mute)" font-size="11">merges after review</text>
+
+      <rect x="500" y="34" width="172" height="56" rx="10" fill="var(--card)" stroke="var(--codex)" stroke-width="2"/>
+      <text x="586" y="58" text-anchor="middle" fill="var(--ink)" font-weight="700">Builder · Codex</text>
+      <text x="586" y="75" text-anchor="middle" fill="var(--mute)" font-size="11">code and data tooling</text>
+
+      <rect x="500" y="122" width="172" height="56" rx="10" fill="var(--card)" stroke="var(--claude)" stroke-width="2"/>
+      <text x="586" y="146" text-anchor="middle" fill="var(--ink)" font-weight="700">Laptop seat · Claude</text>
+      <text x="586" y="163" text-anchor="middle" fill="var(--mute)" font-size="11">local files, audits, review</text>
+
+      <rect x="500" y="210" width="172" height="56" rx="10" fill="var(--card)" stroke="var(--gem)" stroke-width="2"/>
+      <text x="586" y="234" text-anchor="middle" fill="var(--ink)" font-weight="700">Analyst · Gemini</text>
+      <text x="586" y="251" text-anchor="middle" fill="var(--mute)" font-size="11">long-context data mapping</text>
+
+      <text x="752" y="154" text-anchor="middle" fill="var(--mute)" font-size="11">cross-</text>
+      <text x="752" y="168" text-anchor="middle" fill="var(--mute)" font-size="11">review</text>
+      <text x="400" y="296" text-anchor="middle" fill="var(--mute)" font-size="11">pull requests, tracker comments and receipts flow back before anything is called done</text>
+    </g>
+  </svg>
+
+  <div class="seats">
+    <div class="seat" style="--c:var(--claude)"><div class="who">Claude · two seats</div><h3>Front door and laptop seat</h3><p>One runs on an always-on server and coordinates. One runs on my laptop next to the local files. They review each other.</p></div>
+    <div class="seat" style="--c:var(--codex)"><div class="who">Codex</div><h3>Builder</h3><p>Writes most of the tooling on disposable branches. Its pull requests are read by a Claude seat before they merge.</p></div>
+    <div class="seat" style="--c:var(--gem)"><div class="who">Gemini</div><h3>Analyst</h3><p>Maps large document sets month by month. A Claude seat re-checks samples of its output against the source files before the result counts.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Case study: the job search that sent you here</h2>
+  <p>If you're reading this from an application, that application came out of this pipeline. I asked for the role; the system did the legwork; I read and approved every line before it was sent.</p>
+  <ol class="flow">
+    <li><b>A lead arrives.</b> From a job board, an alert email, or a phone conversation with another assistant, which packages it with a manifest and checksums.</li>
+    <li><b>It gets verified at the source.</b> A seat asks the employer's own hiring system whether the posting is live, when it was published, where it sits and what it pays. Dead postings and hard mismatches are dropped with the reason written down.</li>
+    <li><b>It's checked against a sourced record of my career.</b> I mapped my work history into 144 capability records, and an evidence ledger grew out of that map. Every line on a résumé has to cite a ledger row with a source behind it. A line with no source is dropped.</li>
+    <li><b>A résumé and letter are built for that role.</b> Every bullet traces to a ledger row. Gaps are named in the notes I read. Skills I don't have stay off the page.</li>
+    <li><b>A different seat reviews it.</b> Dates, claims, tone, and anything that shouldn't be said.</li>
+    <li><b>I give the word.</b> Nothing is submitted without a one-line approval from me for that specific job. If a form asks a question the package doesn't answer, the seat stops and asks.</li>
+    <li><b>A receipt is filed.</b> What went in each field, the confirmation text, screenshots, and my approval with its timestamp.</li>
+  </ol>
+  <p class="note">Leads, triage decisions and outcomes live in a small web app (Next.js and Postgres, deployed on Vercel) that keeps human decisions and model decisions in separate, append-only histories.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The rules that make it safe to leave running</h2>
+  <ul class="rules">
+    <li><b>Nothing goes outward without a human word.</b> Email, applications and posts are drafts until I approve that one item.</li>
+    <li><b>No seat approves its own work.</b> Review crosses seats, and where it matters, vendors.</li>
+    <li><b>"Done" needs proof.</b> A seat reports a step as finished only after checking it. When one agent reported a commit it had not made, the audit caught it the same hour and the lesson went into that agent's memory file.</li>
+    <li><b>"Not found" is not "does not exist."</b> Every search states which stores it covered.</li>
+    <li><b>Memory is written down.</b> Corrections I give are saved with the reason, and loaded at the start of the next session. A graph on Neon Postgres with pgvector makes them searchable across seats.</li>
+    <li><b>Private data stays on paid, private models.</b> Free-tier models only ever see public text.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>A sample of the code</h2>
+  <p>A small one, merged November 27, 2026. A frozen browser tab was hanging every automated job. The fix probes each tab, gives a slow one a second chance, and closes only the tabs that never answer. It shipped with tests and an hourly watchdog.</p>
+<pre>const stale = (await Promise.all(pages.map(async target =&gt; {
+  const attached = await call('Target.attachToTarget',
+    { targetId: target.targetId, flatten: true });
+  const sessionId = attached.result?.sessionId;
+  if (!sessionId) return attached.timedOut ? target : null;
+  let alive = await answers(sessionId, timeoutMs);
+  if (!alive) {
+    // An open dialog blocks the page the same way. Dismiss it (stay on
+    // the page) and give a busy page a second, longer chance.
+    await call('Page.handleJavaScriptDialog', { accept: false }, sessionId, 2000);
+    alive = await answers(sessionId, recheckMs);
+  }
+  await call('Target.detachFromTarget', { sessionId }, undefined, 2000);
+  return alive ? null : target;
+}))).filter(Boolean);</pre>
+  <p class="note">Written by an agent to my specification, reviewed by a second agent, merged after 13 passing tests. That is how most of my code gets written, and I say so.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What it's built with</h2>
+  <table>
+    <tr><th>Layer</th><th>Tools</th></tr>
+    <tr><td>Agents</td><td>Claude Code, Codex CLI, Gemini (Antigravity CLI)</td></tr>
+    <tr><td>Glue</td><td>Node.js, Python, Playwright, GitHub Actions, systemd timers, Model Context Protocol servers</td></tr>
+    <tr><td>Data</td><td>Postgres with Drizzle (job-search app), Neon Postgres with pgvector (memory graph), encrypted restic backups to Google Drive</td></tr>
+    <tr><td>Hosting</td><td>Vercel (web app), a small Linux server, a home machine as the browser and network exit</td></tr>
+    <tr><td>Coordination</td><td>GitHub issues and pull requests, one bot identity per seat, phone alerts</td></tr>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Before this</h2>
+  <p>From 2024 to 2026 I built the AI assistant and automations for a two-plant manufacturer: a tool server of 61 tools on its accounting system, production tickets created from a plain email in about ninety seconds, and an AI reconciliation that found a silent ten-thousand-row export cap and then covered all 47,803 ledger entries. Before software, I ran a plant with a crew of 25. M.S. and B.S. in Chemical Engineering.</p>
+  <a class="cta" href="https://www.linkedin.com/in/salomonc">LinkedIn →</a>
+  <a class="cta" href="mailto:salomoncrespin@gmail.com">Email me</a>
+  <p class="note" style="margin-top:14px">Coming soon: a playable résumé, a small original platformer where each level is a job.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Salomon Crespin · Miami, FL · <a href="mailto:salomoncrespin@gmail.com">salomoncrespin@gmail.com</a> · <a href="https://www.linkedin.com/in/salomonc">linkedin.com/in/salomonc</a></p>
+  <p>This page was drafted by the council and published on my word.</p>
+</div></footer>
+</body>
+</html>
